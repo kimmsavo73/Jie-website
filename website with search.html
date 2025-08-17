@@ -1,0 +1,1735 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>30% Formula™ - Live Your Dream Today</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif !important;
+        }
+        
+        html, body, div, span, h1, h2, h3, h4, h5, h6, p, a, ul, li, nav, header, footer, section, input, button, video {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif !important;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif !important;
+            line-height: 1.6;
+            color: #333;
+            background: white;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        /* Floating particles */
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+        
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: rgba(255, 255, 255, 0.7);
+            border-radius: 50%;
+            animation: float 20s infinite linear;
+        }
+        
+        @keyframes float {
+            0% {
+                transform: translateY(100vh) translateX(0);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100vh) translateX(100px);
+                opacity: 0;
+            }
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            position: relative;
+            z-index: 10;
+        }
+        
+        /* Glassmorphism Navigation */
+        header {
+            background: rgba(83, 196, 255, 0.1);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(83, 196, 255, 0.2);
+            padding: 20px 0;
+            margin-bottom: 40px;
+            border-radius: 20px;
+            box-shadow: 0 8px 32px rgba(83, 196, 255, 0.1);
+            animation: slideDown 1s ease-out;
+        }
+        
+        @keyframes slideDown {
+            from { transform: translateY(-100px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        
+        .logo {
+            font-size: 2.5rem;
+            font-weight: 800;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif !important;
+            background: linear-gradient(135deg, rgb(252, 178, 68), rgb(240, 102, 95), rgb(83, 196, 255));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 20px;
+            text-align: center;
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+        
+        @keyframes glow {
+            from { filter: drop-shadow(0 0 10px rgba(255,255,255,0.5)); }
+            to { filter: drop-shadow(0 0 20px rgba(255,255,255,0.8)); }
+        }
+        
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            flex-wrap: wrap;
+            max-width: 100%;
+        }
+        
+        nav li {
+            flex-shrink: 0;
+        }
+        
+        nav a {
+            text-decoration: none;
+            color: rgb(0, 121, 136);
+            font-weight: 500;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif !important;
+            padding: 6px 12px;
+            border-radius: 15px;
+            background: rgba(83, 196, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(83, 196, 255, 0.1);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            font-size: 0.85rem;
+            white-space: nowrap;
+            display: block;
+        }
+        
+        nav a::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: left 0.5s;
+        }
+        
+        nav a:hover::before {
+            left: 100%;
+        }
+        
+        nav a:hover {
+            transform: translateY(-2px) scale(1.02);
+            background: rgba(83, 196, 255, 0.15);
+            box-shadow: 0 6px 15px rgba(83, 196, 255, 0.15);
+            color: rgb(255, 97, 194);
+        }
+        
+        /* Hero Section with 3D effect */
+        .hero {
+            background: linear-gradient(135deg, rgba(244, 160, 199, 0.1), rgba(255, 162, 56, 0.1));
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(244, 160, 199, 0.2);
+            padding: 80px 40px;
+            border-radius: 30px;
+            text-align: center;
+            margin-bottom: 50px;
+            box-shadow: 0 20px 40px rgba(244, 160, 199, 0.1);
+            position: relative;
+            overflow: hidden;
+            animation: heroEntrance 1.5s ease-out 0.5s both;
+        }
+        
+        @keyframes heroEntrance {
+            from { 
+                transform: scale(0.8) rotateX(20deg);
+                opacity: 0;
+            }
+            to { 
+                transform: scale(1) rotateX(0deg);
+                opacity: 1;
+            }
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: conic-gradient(from 0deg, transparent, rgba(255,255,255,0.1), transparent);
+            animation: rotate 10s linear infinite;
+        }
+        
+        @keyframes rotate {
+            to { transform: rotate(360deg); }
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+        
+        .hero h1 {
+            font-size: 4rem;
+            font-weight: 800;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif !important;
+            color: #333;
+            margin-bottom: 30px;
+            animation: titleBounce 2s ease-out 1s both;
+        }
+        
+        @keyframes titleBounce {
+            0% { transform: scale(0.3); opacity: 0; }
+            50% { transform: scale(1.05); }
+            70% { transform: scale(0.9); }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        
+        .hero h2 {
+            font-size: 1.5rem;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif !important;
+            color: #666;
+            margin-bottom: 40px;
+            animation: fadeInUp 1s ease-out 1.5s both;
+        }
+        
+        @keyframes fadeInUp {
+            from { transform: translateY(30px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        
+        /* Glassmorphism sections */
+        .section {
+            background: rgba(102, 126, 234, 0.05);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(102, 126, 234, 0.1);
+            padding: 50px;
+            border-radius: 25px;
+            margin-bottom: 40px;
+            box-shadow: 0 20px 40px rgba(102, 126, 234, 0.1);
+            position: relative;
+            overflow: hidden;
+            transition: all 0.5s ease;
+            animation: sectionSlide 0.8s ease-out;
+        }
+        
+        @keyframes sectionSlide {
+            from { transform: translateX(-50px); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+        
+        .section:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 30px 60px rgba(0,0,0,0.2);
+        }
+        
+        .section::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #667eea, transparent);
+            animation: shimmer 3s ease-in-out infinite;
+        }
+        
+        @keyframes shimmer {
+            0%, 100% { opacity: 0; }
+            50% { opacity: 1; }
+        }
+        
+        .intro {
+            font-size: 1.3rem;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif !important;
+            text-align: center;
+            margin-bottom: 30px;
+            line-height: 1.8;
+            color: #333;
+        }
+        
+        .video-placeholder {
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.1), rgba(118, 75, 162, 0.1));
+            border-radius: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            border: 2px dashed rgba(102, 126, 234, 0.3);
+            color: #333;
+            font-size: 1.2rem;
+            font-weight: 600;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif !important;
+            margin: 40px 0;
+            position: relative;
+            overflow: hidden;
+            padding: 20px;
+            width: 100%;
+        }
+        
+        .video-placeholder video {
+            width: 60%;
+            height: 300px;
+            max-width: 600px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            object-fit: cover;
+        }
+        
+        .pillars-title {
+            text-align: center;
+            font-size: 2.5rem;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif !important;
+            background: linear-gradient(135deg, rgb(252, 178, 68), rgb(240, 102, 95), rgb(83, 196, 255), rgb(255, 97, 194));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 50px;
+            font-weight: 700;
+            animation: rainbow 5s ease-in-out infinite;
+        }
+        
+        @keyframes rainbow {
+            0%, 100% { filter: hue-rotate(0deg); }
+            50% { filter: hue-rotate(180deg); }
+        }
+        
+        .pillars {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            margin: 50px 0;
+        }
+        
+        /* Give each pillar a different color scheme */
+        .pillar:nth-child(1) {
+            background: linear-gradient(135deg, rgba(252, 178, 68, 0.1), rgba(255, 162, 56, 0.05));
+            border: 1px solid rgba(252, 178, 68, 0.2);
+            box-shadow: 0 10px 30px rgba(252, 178, 68, 0.1);
+        }
+        
+        .pillar:nth-child(2) {
+            background: linear-gradient(135deg, rgba(240, 102, 95, 0.1), rgba(255, 97, 194, 0.05));
+            border: 1px solid rgba(240, 102, 95, 0.2);
+            box-shadow: 0 10px 30px rgba(240, 102, 95, 0.1);
+        }
+        
+        .pillar:nth-child(3) {
+            background: linear-gradient(135deg, rgba(83, 196, 255, 0.1), rgba(0, 213, 210, 0.05));
+            border: 1px solid rgba(83, 196, 255, 0.2);
+            box-shadow: 0 10px 30px rgba(83, 196, 255, 0.1);
+        }
+        
+        .pillar:nth-child(4) {
+            background: linear-gradient(135deg, rgba(0, 121, 136, 0.1), rgba(0, 213, 210, 0.05));
+            border: 1px solid rgba(0, 121, 136, 0.2);
+            box-shadow: 0 10px 30px rgba(0, 121, 136, 0.1);
+        }
+        
+        .pillar:nth-child(5) {
+            background: linear-gradient(135deg, rgba(244, 160, 199, 0.1), rgba(255, 97, 194, 0.05));
+            border: 1px solid rgba(244, 160, 199, 0.2);
+            box-shadow: 0 10px 30px rgba(244, 160, 199, 0.1);
+        }
+        
+        .pillar {
+            backdrop-filter: blur(15px);
+            padding: 30px;
+            border-radius: 20px;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+            animation: pillarFloat 6s ease-in-out infinite;
+        }
+        
+        @keyframes pillarFloat {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        .pillar:nth-child(2) { animation-delay: -1s; }
+        .pillar:nth-child(3) { animation-delay: -2s; }
+        .pillar:nth-child(4) { animation-delay: -3s; }
+        .pillar:nth-child(5) { animation-delay: -4s; }
+        
+        .pillar::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(102, 126, 234, 0.2), transparent);
+            transition: left 0.8s;
+        }
+        
+        .pillar:hover::before {
+            left: 100%;
+        }
+        
+        .pillar:hover {
+            transform: translateY(-15px) scale(1.02);
+            box-shadow: 0 25px 50px rgba(102, 126, 234, 0.2);
+            border-color: rgba(102, 126, 234, 0.4);
+        }
+        
+        /* Pillar headings with different colors */
+        .pillar:nth-child(1) h3 {
+            background: linear-gradient(135deg, rgb(252, 178, 68), rgb(255, 162, 56));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .pillar:nth-child(2) h3 {
+            background: linear-gradient(135deg, rgb(240, 102, 95), rgb(255, 97, 194));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .pillar:nth-child(3) h3 {
+            background: linear-gradient(135deg, rgb(83, 196, 255), rgb(0, 213, 210));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .pillar:nth-child(4) h3 {
+            background: linear-gradient(135deg, rgb(0, 121, 136), rgb(0, 213, 210));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .pillar:nth-child(5) h3 {
+            background: linear-gradient(135deg, rgb(244, 160, 199), rgb(255, 97, 194));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .pillar h3 {
+            font-size: 1.4rem;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif !important;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+        
+        .pillar p {
+            color: #555;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif !important;
+            line-height: 1.7;
+        }
+        
+        .shop-section h2 {
+            text-align: center;
+            background: linear-gradient(135deg, rgb(255, 162, 56), rgb(252, 178, 68), rgb(240, 102, 95));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif !important;
+            margin-bottom: 40px;
+            font-size: 2.2rem;
+            font-weight: 700;
+        }
+        
+        .shop-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin: 40px 0;
+        }
+        
+        .shop-item:nth-child(1) {
+            background: linear-gradient(135deg, rgba(83, 196, 255, 0.1), rgba(0, 213, 210, 0.05));
+            border: 1px solid rgba(83, 196, 255, 0.2);
+        }
+        
+        .shop-item:nth-child(2) {
+            background: linear-gradient(135deg, rgba(244, 160, 199, 0.1), rgba(255, 97, 194, 0.05));
+            border: 1px solid rgba(244, 160, 199, 0.2);
+        }
+        
+        .shop-item {
+            backdrop-filter: blur(15px);
+            padding: 30px;
+            border-radius: 20px;
+            text-align: center;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .shop-item:hover {
+            transform: translateY(-10px) rotateY(5deg);
+            box-shadow: 0 20px 40px rgba(102, 126, 234, 0.2);
+        }
+        
+        .shop-item:nth-child(1) h4 {
+            background: linear-gradient(135deg, rgb(83, 196, 255), rgb(0, 213, 210));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .shop-item:nth-child(2) h4 {
+            background: linear-gradient(135deg, rgb(244, 160, 199), rgb(255, 97, 194));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .shop-item h4 {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif !important;
+            margin-bottom: 20px;
+            font-size: 1.3rem;
+            font-weight: 600;
+        }
+        
+        .shop-item p {
+            color: #555;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif !important;
+        }
+        
+        /* Animated Buttons */
+        .btn {
+            background: linear-gradient(135deg, rgb(252, 178, 68), rgb(240, 102, 95), rgb(83, 196, 255), rgb(255, 97, 194));
+            background-size: 200% 200%;
+            color: white;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif !important;
+            padding: 18px 36px;
+            border: none;
+            border-radius: 50px;
+            text-decoration: none;
+            display: inline-block;
+            font-weight: 700;
+            margin: 20px 0;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            animation: btnGradient 3s ease infinite;
+        }
+        
+        @keyframes btnGradient {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+        
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.3);
+            transition: all 0.5s ease;
+            transform: translate(-50%, -50%);
+        }
+        
+        .btn:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+        
+        .btn:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 15px 30px rgba(252, 178, 68, 0.4);
+        }
+        
+        .community {
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.3), rgba(118, 75, 162, 0.3));
+            backdrop-filter: blur(20px);
+            color: #000;
+            text-align: center;
+            position: relative;
+        }
+        
+        .community h2 {
+            margin-bottom: 25px;
+            font-size: 2.5rem;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif !important;
+            font-weight: 800;
+            background: linear-gradient(135deg, rgb(252, 178, 68), rgb(240, 102, 95));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .community p {
+            font-size: 1.2rem;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif !important;
+            margin-bottom: 30px;
+            color: #000;
+        }
+        
+        .subpage {
+            margin-top: 60px;
+            padding-top: 40px;
+            border-top: 3px solid rgba(255,255,255,0.3);
+            animation: fadeInScale 0.8s ease-out;
+        }
+        
+        @keyframes fadeInScale {
+            from { transform: scale(0.9); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+        
+        .subpage h2 {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-size: 3rem;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif !important;
+            text-align: center;
+            margin-bottom: 20px;
+            font-weight: 800;
+        }
+        
+        .tagline {
+            font-style: italic;
+            color: rgb(0, 121, 136);
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif !important;
+            text-align: center;
+            font-size: 1.4rem;
+            margin-bottom: 40px;
+        }
+        
+        .form-container {
+            background: linear-gradient(135deg, rgba(255,255,255,0.2), rgba(255,255,255,0.1));
+            backdrop-filter: blur(15px);
+            padding: 30px;
+            border-radius: 20px;
+            margin: 30px 0;
+            border: 1px solid rgba(255,255,255,0.3);
+        }
+        
+        .form-container h3 {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif !important;
+            margin-bottom: 20px;
+            font-size: 1.4rem;
+        }
+        
+        .form-container input {
+            width: 100%;
+            padding: 15px;
+            margin: 15px 0;
+            border: 2px solid rgba(102, 126, 234, 0.3);
+            border-radius: 10px;
+            font-size: 1rem;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif !important;
+            background: white;
+            color: #000;
+            transition: all 0.3s ease;
+        }
+        
+        .form-container input::placeholder {
+            color: #666;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif !important;
+        }
+        
+        .form-container input:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 20px rgba(102, 126, 234, 0.3);
+        }
+        
+        .form-container p {
+            color: #000;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif !important;
+        }
+        
+        .explore-list {
+            margin: 30px 0;
+        }
+        
+        .explore-item {
+            margin: 20px 0;
+            padding: 25px;
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.1), rgba(118, 75, 162, 0.05));
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            border-left: 5px solid #667eea;
+            transition: all 0.3s ease;
+            color: #000;
+        }
+        
+        .explore-item:hover {
+            transform: translateX(10px);
+            border-left-width: 8px;
+            border-left-color: #764ba2;
+        }
+        
+        .explore-item strong {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-size: 1.2rem;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif !important;
+        }
+        
+        footer {
+            background: linear-gradient(135deg, rgba(0,0,0,0.3), rgba(0,0,0,0.2));
+            backdrop-filter: blur(20px);
+            color: #000;
+            padding: 50px 0;
+            text-align: center;
+            margin-top: 60px;
+            border-radius: 20px;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+        
+        .footer-links {
+            margin-bottom: 30px;
+            font-size: 1.1rem;
+        }
+        
+        .footer-links a {
+            color: #000;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif !important;
+            text-decoration: none;
+            margin: 0 20px;
+            opacity: 0.8;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        
+        .footer-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #000;
+            transition: width 0.3s ease;
+        }
+        
+        .footer-links a:hover::after {
+            width: 100%;
+        }
+        
+        .footer-links a:hover {
+            opacity: 1;
+            transform: translateY(-3px);
+        }
+        
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            nav ul {
+                flex-direction: column;
+                gap: 8px;
+                align-items: center;
+            }
+            
+            nav a {
+                padding: 8px 16px;
+                font-size: 0.9rem;
+            }
+            
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .hero h2 {
+                font-size: 1.2rem;
+            }
+            
+            .section {
+                padding: 30px 20px;
+            }
+            
+            .pillars {
+                grid-template-columns: 1fr;
+            }
+            
+            .pillars-title {
+                font-size: 2rem;
+            }
+        }
+        
+        /* Loading animation */
+        /* MediConnect Integration Styles */
+        .mediconnect-section {
+            background: white;
+            margin: 2rem 0;
+            padding: 3rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(83, 196, 255, 0.1);
+            border: 1px solid rgba(83, 196, 255, 0.2);
+        }
+        
+        .mediconnect-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        
+        .mediconnect-header h3 {
+            background: linear-gradient(135deg, rgb(83, 196, 255), rgb(0, 213, 210));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif !important;
+        }
+        
+        .mediconnect-header p {
+            color: #000;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif !important;
+        }
+        
+        .search-form {
+            display: grid;
+            grid-template-columns: 1fr 1fr auto;
+            gap: 1rem;
+            align-items: end;
+            margin-bottom: 2rem;
+        }
+        
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .form-group label {
+            font-weight: 500;
+            margin-bottom: 0.5rem;
+            color: #000;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif !important;
+        }
+        
+        .form-control {
+            padding: 0.75rem;
+            border: 2px solid rgba(83, 196, 255, 0.3);
+            border-radius: 10px;
+            font-size: 1rem;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif !important;
+            transition: all 0.3s ease;
+            color: #000;
+        }
+        
+        .form-control:focus {
+            outline: none;
+            border-color: rgb(83, 196, 255);
+            box-shadow: 0 0 0 3px rgba(83, 196, 255, 0.1);
+        }
+        
+        .btn-search {
+            background: linear-gradient(135deg, rgb(83, 196, 255), rgb(0, 213, 210));
+            color: white;
+            padding: 0.75rem 1.5rem;
+            font-size: 1rem;
+            height: fit-content;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif !important;
+        }
+        
+        .btn-search:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(83, 196, 255, 0.3);
+        }
+        
+        .providers-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+        
+        .provider-card {
+            background: linear-gradient(135deg, rgba(83, 196, 255, 0.05), rgba(0, 213, 210, 0.02));
+            border: 1px solid rgba(83, 196, 255, 0.2);
+            border-radius: 15px;
+            padding: 1.5rem;
+            transition: all 0.3s ease;
+        }
+        
+        .provider-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(83, 196, 255, 0.2);
+        }
+        
+        .provider-header {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1rem;
+            align-items: center;
+        }
+        
+        .provider-photo {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid rgba(83, 196, 255, 0.3);
+        }
+        
+        .provider-info h4 {
+            color: #000;
+            margin-bottom: 0.25rem;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif !important;
+        }
+        
+        .provider-specialty {
+            color: rgb(0, 121, 136);
+            font-weight: 500;
+            margin-bottom: 0.5rem;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif !important;
+        }
+        
+        .provider-rating {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: #000;
+            font-size: 0.9rem;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif !important;
+        }
+        
+        .stars {
+            color: rgb(252, 178, 68);
+        }
+        
+        .provider-details {
+            margin: 1rem 0;
+            font-size: 0.9rem;
+            color: #000;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif !important;
+        }
+        
+        .detail-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .provider-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 1rem;
+        }
+        
+        .next-available {
+            color: rgb(0, 121, 136);
+            font-weight: 500;
+            font-size: 0.9rem;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif !important;
+        }
+        
+        .btn-book {
+            background: linear-gradient(135deg, rgb(240, 102, 95), rgb(255, 97, 194));
+            color: white;
+            padding: 0.5rem 1rem;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif !important;
+        }
+        
+        .btn-book:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 15px rgba(240, 102, 95, 0.3);
+        }
+        
+        .modal-healthcare {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .modal-healthcare.show {
+            display: flex;
+        }
+        
+        .modal-content-healthcare {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            max-width: 500px;
+            width: 90%;
+            max-height: 80vh;
+            overflow-y: auto;
+            color: #000;
+        }
+        
+        .modal-header-healthcare {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+        
+        .modal-header-healthcare h4 {
+            color: #000;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif !important;
+        }
+        
+        .modal-close {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #666;
+        }
+        
+        .time-slots {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 0.5rem;
+            margin: 1rem 0;
+        }
+        
+        .time-slot {
+            padding: 0.5rem;
+            border: 2px solid rgba(83, 196, 255, 0.3);
+            border-radius: 8px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif !important;
+            color: #000;
+        }
+        
+        .time-slot:hover {
+            border-color: rgb(83, 196, 255);
+            background: rgba(83, 196, 255, 0.1);
+        }
+        
+        .time-slot.selected {
+            border-color: rgb(83, 196, 255);
+            background: rgb(83, 196, 255);
+            color: white;
+        }
+        
+        .success-message-healthcare {
+            background: rgb(0, 213, 210);
+            color: white;
+            padding: 1rem;
+            border-radius: 10px;
+            margin: 1rem 0;
+            display: none;
+            text-align: center;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif !important;
+        }
+        
+        .success-message-healthcare.show {
+            display: block;
+        }
+        
+        .loading-healthcare {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 2rem;
+        }
+        
+        .spinner-healthcare {
+            width: 40px;
+            height: 40px;
+            border: 3px solid rgba(83, 196, 255, 0.3);
+            border-top: 3px solid rgb(83, 196, 255);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        @media (max-width: 768px) {
+            .search-form {
+                grid-template-columns: 1fr;
+            }
+            
+            .providers-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .provider-header {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .provider-actions {
+                flex-direction: column;
+                gap: 1rem;
+            }
+        } 40px;
+            height: 40px;
+            border: 3px solid rgba(83, 196, 255, 0.3);
+            border-top: 3px solid rgb(83, 196, 255);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        @media (max-width: 768px) {
+            .search-form {
+                grid-template-columns: 1fr;
+            }
+            
+            .providers-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .provider-header {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .provider-actions {
+                flex-direction: column;
+                gap: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Animated particles -->
+    <div class="particles">
+        <div class="particle" style="left: 10%; animation-delay: 0s;"></div>
+        <div class="particle" style="left: 20%; animation-delay: 2s;"></div>
+        <div class="particle" style="left: 30%; animation-delay: 4s;"></div>
+        <div class="particle" style="left: 40%; animation-delay: 6s;"></div>
+        <div class="particle" style="left: 50%; animation-delay: 8s;"></div>
+        <div class="particle" style="left: 60%; animation-delay: 10s;"></div>
+        <div class="particle" style="left: 70%; animation-delay: 12s;"></div>
+        <div class="particle" style="left: 80%; animation-delay: 14s;"></div>
+        <div class="particle" style="left: 90%; animation-delay: 16s;"></div>
+    </div>
+
+    <div class="container">
+        <!-- Header -->
+        <header>
+            <div class="logo">30% Formula™</div>
+            <nav>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#freedom-fund">Freedom Fund™</a></li>
+                    <li><a href="#wonder-club">Wonder Club™</a></li>
+                    <li><a href="#healthspan-hub">Healthspan Hub™</a></li>
+                    <li><a href="#lab">Lab™</a></li>
+                    <li><a href="#ripple-impact">Impact™</a></li>
+                </ul>
+            </nav>
+        </header>
+
+        <!-- Hero Section -->
+        <section class="hero" id="home">
+            <div class="hero-content">
+                <h1>Welcome to the 30% Formula™</h1>
+                <h2>A joyful lifestyle movement built around making space for what matters: freedom, travel, health, and impact.</h2>
+            </div>
+        </section>
+
+        <!-- Intro Section -->
+        <section class="section">
+            <div class="intro">
+                You don't have to wait for "someday" to live a life you love. The 30% Formula is about reclaiming time, redirecting energy, and intentionally creating space to dream big <em>today</em>.
+            </div>
+            <div class="intro">
+                <strong>Rooted in joy. Backed by science. Shared with community.</strong>
+            </div>
+            
+            <div class="video-placeholder">
+                <video controls preload="metadata" loop autoplay muted style="width: 60%; max-width: 600px; height: 300px; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.3); object-fit: cover;">
+                    <source src="originstory.mp4" type="video/mp4">
+                    <source src="originstory.webm" type="video/webm">
+                    <p style="color: white;">Your browser does not support the video tag. Please update your browser or <a href="originstory.mp4" style="color: white;">download the video</a>.</p>
+                </video>
+                <p style="margin-top: 15px; color: rgba(255,255,255,0.8); font-size: 1rem;">🎬 Watch the origin story</p>
+            </div>
+        </section>
+
+        <!-- 5 Pillars Section -->
+        <section class="section">
+            <h2 class="pillars-title">✨ Explore the 5 Pillars of the 30% Formula ✨</h2>
+            
+            <div class="pillars">
+                <div class="pillar">
+                    <h3>💰 1. Freedom Fund™</h3>
+                    <p>Joyful investing made accessible. Join our club to grow wealth through curated, aligned opportunities we personally back.</p>
+                </div>
+                
+                <div class="pillar">
+                    <h3>✈️ 2. Wonder Club™</h3>
+                    <p>Travel as a form of joy, connection, and renewal. Come with us around the world — solo, as a family, or with our philanthropic missions.</p>
+                </div>
+                
+                <div class="pillar">
+                    <h3>🌟 3. Healthspan Hub™</h3>
+                    <p>Your access point to a new kind of healthcare freedom. From cutting-edge longevity solutions to our Direct Healthcare Marketplace, the Healthspan Hub empowers you to take control of your health outside the traditional system. Say goodbye to being tethered to employer-based insurance. Say hello to freedom, choice, and personalized care.</p>
+                </div>
+                
+                <div class="pillar">
+                    <h3>🔬 4. 30% Lab™</h3>
+                    <p>A home for innovation in wellness, mindfulness, and behavior change. Be part of the discoveries shaping tomorrow.</p>
+                </div>
+                
+                <div class="pillar">
+                    <h3>🌊 5. Ripple Impact™</h3>
+                    <p>Create joy that spreads. Support projects and causes designed to empower and uplift.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Shop Section -->
+        <section class="section shop-section">
+            <h2>🛍️ Shop the Dream Life Collection</h2>
+            <div class="shop-grid">
+                <div class="shop-item">
+                    <h4>🎒 Travel Gear</h4>
+                    <p>Branded backpacks, hats, umbrellas</p>
+                </div>
+                <div class="shop-item">
+                    <h4>📚 Mimi & Tilly Series</h4>
+                    <p>Children's travel book series</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Community Section -->
+        <section class="section community">
+            <h2>🤝 Join the Community</h2>
+            <p>Connect with like-minded individuals in our Facebook Group: 30% Formula Lifestyle Community</p>
+            <a href="#" class="btn">🚀 Join Our Community</a>
+        </section>
+
+        <!-- Freedom Fund Subpage -->
+        <section class="section subpage" id="freedom-fund">
+            <h2>💰 Freedom Fund™</h2>
+            <p class="tagline">Build wealth that aligns with your values.</p>
+            
+            <p class="intro">
+                We believe investing can be joyful, intuitive, and community-driven. The Freedom Fund is a private circle for curated investment opportunities we believe in. If we invest, you get the chance to invest, too.
+            </p>
+
+            <h3 style="color: #000; margin: 40px 0 20px 0; font-size: 1.6rem; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif !important;">💎 Health and Wealth, Working Together:</h3>
+            <p style="margin-bottom: 20px; color: #000; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif !important;">
+                Financial freedom isn't just about money — it's about options. It's about the power to walk away from burnout, choose your own adventure, and access the healthcare you actually want.
+            </p>
+            <p style="margin-bottom: 20px; color: #000; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif !important;">
+                The 30% Formula is built on the belief that when you're financially free, you can prioritize your health, time, and purpose. That's why our Freedom Fund and Healthspan Hub are deeply connected: one unlocks the other.
+            </p>
+            <p style="margin-bottom: 30px; color: #000; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif !important;">
+                You deserve care that's personalized and proactive, not dictated by insurance codes or corporate gatekeepers. When you invest wisely, you invest in the ability to choose. That's true health freedom.
+            </p>
+
+            <div style="text-align: center;">
+                <a href="#" class="btn">💎 Join our next deal →</a>
+            </div>
+        </section>
+
+        <!-- Wonder Club Subpage -->
+        <section class="section subpage" id="wonder-club">
+            <h2>✈️ Wonder Club™</h2>
+            <p class="tagline">Travel with intention, joy, and ease.</p>
+            
+            <p class="intro">
+                Join us for unforgettable trips around the world, designed for soulful connection, family adventure, and personal expansion. From luxury escapes to mission-driven excursions.
+            </p>
+
+            <div class="form-container">
+                <h3>🌍 Upcoming Trips</h3>
+                <p style="color: #000; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif !important;">Sign up to be notified about our next adventures:</p>
+                <input type="email" placeholder="Your email address">
+                <div style="text-align: center;">
+                    <a href="#" class="btn">🗺️ Get Trip Updates</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Healthspan Hub Subpage -->
+        <section class="section subpage" id="healthspan-hub">
+            <h2>🌟 Healthspan Hub™</h2>
+            <p class="tagline">Health freedom starts here.</p>
+            
+            <p class="intro">
+                Health isn't just the absence of illness — it's the presence of energy, clarity, and sovereignty. The Healthspan Hub by 30% Formula is your launchpad for accessing modern, personalized, and empowering care.
+            </p>
+
+            <h3 style="color: #000; margin: 40px 0 20px 0; font-size: 1.6rem; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif !important;">🔍 Explore:</h3>
+            <div class="explore-list">
+                <div class="explore-item">
+                    <strong>⚡ Elixθs Longevity Care</strong> – telemedicine, labs, supplements
+                </div>
+                <div class="explore-item">
+                    <strong>🏥 Direct Healthcare Marketplace</strong> – find affordable, transparent care without being tied to traditional insurance
+                </div>
+                <div class="explore-item">
+                    <strong>🎯 Personalized Tools</strong> – guidance to extend your vitality while choosing the providers and services that serve <em>you</em> best.
+                </div>
+            </div>
+
+            <!-- MediConnect Integration -->
+            <div class="mediconnect-section">
+                <div class="mediconnect-header">
+                    <h3>🏥 Find & Book Healthcare Appointments</h3>
+                    <p style="color: #666; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif !important;">Connect with trusted healthcare providers in your area. Book appointments online, instantly.</p>
+                </div>
+
+                <!-- Search Form -->
+                <form class="search-form" id="healthcareSearchForm">
+                    <div class="form-group">
+                        <label for="healthcareCondition">Condition or Doctor</label>
+                        <input type="text" id="healthcareCondition" class="form-control" placeholder="e.g., Primary Care, Dentist, Illness">
+                    </div>
+                    <div class="form-group">
+                        <label for="healthcareLocation">Location</label>
+                        <input type="text" id="healthcareLocation" class="form-control" placeholder="City, State or ZIP" value="San Diego, CA">
+                    </div>
+                    <button type="submit" class="btn-search">
+                        🔍 Search Providers
+                    </button>
+                </form>
+
+                <!-- Success Message -->
+                <div class="success-message-healthcare" id="healthcareSuccessMessage">
+                    ✅ Appointment booked successfully! You'll receive a confirmation email shortly.
+                </div>
+
+                <!-- Providers List -->
+                <div id="healthcareProvidersList">
+                    <div class="loading-healthcare" id="healthcareLoadingSpinner" style="display: none;">
+                        <div class="spinner-healthcare"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div style="text-align: center; margin-top: 2rem;">
+                <a href="#" class="btn">✨ Explore Elixθs →</a>
+            </div>
+        </section>
+
+        <!-- Healthcare Booking Modal -->
+        <div class="modal-healthcare" id="healthcareBookingModal">
+            <div class="modal-content-healthcare">
+                <div class="modal-header-healthcare">
+                    <h4>Book Appointment</h4>
+                    <button class="modal-close" onclick="closeHealthcareModal()">&times;</button>
+                </div>
+                <div id="healthcareModalBody">
+                    <!-- Modal content will be dynamically populated -->
+                </div>
+            </div>
+        </div>
+
+        <!-- 30% Lab Subpage -->
+        <section class="section subpage" id="lab">
+            <h2>🔬 30% Lab™</h2>
+            <p class="tagline">Science that makes space for joy.</p>
+            
+            <p class="intro">
+                Research and innovation at the intersection of mindfulness, health, and play. Coming soon: projects you can support, participate in, or share.
+            </p>
+            
+            <div style="text-align: center; margin: 40px 0; padding: 40px; background: linear-gradient(135deg, rgba(255,255,255,0.2), rgba(255,255,255,0.1)); border-radius: 20px;">
+                <h3 style="color: #000; margin-bottom: 20px; font-size: 1.5rem; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif !important;">🧪 Innovation in Progress</h3>
+                <p style="color: #000; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif !important;">Exciting research projects launching soon. Stay tuned for ways to get involved!</p>
+                <a href="#" class="btn">🚀 Get Lab Updates</a>
+            </div>
+        </section>
+
+        <!-- Ripple Impact Subpage -->
+        <section class="section subpage" id="ripple-impact">
+            <h2>🌊 Ripple Impact™</h2>
+            <p class="tagline">Give with purpose. Uplift with joy.</p>
+            
+            <p class="intro">
+                From supporting education to empowering women travelers, our philanthropic work is about more than charity. It's about community-driven impact that ripples far beyond us.
+            </p>
+
+            <h3 style="color: #000; margin: 40px 0 20px 0; font-size: 1.6rem; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif !important;">🌱 Upcoming Initiatives:</h3>
+            <div style="padding: 40px; background: linear-gradient(135deg, rgba(255,255,255,0.2), rgba(255,255,255,0.1)); border-radius: 20px; text-align: center;">
+                <p style="font-size: 1.2rem; color: #000; margin-bottom: 20px; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif !important;">Coming soon</p>
+                <p style="margin-bottom: 30px; color: #000; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif !important;">Be the first to know when new impact opportunities become available.</p>
+                <a href="#" class="btn">🌟 Get Impact Updates</a>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer>
+            <div class="footer-links">
+                <a href="#home">🏠 About</a>
+                <a href="#">📧 Contact</a>
+                <a href="#">📝 Blog</a>
+                <a href="#">📱 Social Links</a>
+                <a href="#healthspan-hub">🌟 Visit Healthspan Hub →</a>
+            </div>
+            <p style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif !important; color: #000;">&copy; 2025 30% Formula™. All rights reserved. ✨</p>
+        </footer>
+    </div>
+
+    <script>
+        // Add smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Add intersection observer for animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.animationPlayState = 'running';
+                }
+            });
+        }, observerOptions);
+
+        // Observe all sections for animations
+        document.querySelectorAll('.section, .pillar').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Add random particle generation
+        function createParticle() {
+            const particle = document.createElement('div');
+            particle.className = 'particle';
+            particle.style.left = Math.random() * 100 + '%';
+            particle.style.animationDelay = Math.random() * 20 + 's';
+            particle.style.animationDuration = (Math.random() * 10 + 15) + 's';
+            document.querySelector('.particles').appendChild(particle);
+            
+            // Remove particle after animation
+            setTimeout(() => {
+                particle.remove();
+            }, 25000);
+        }
+
+        // Create particles periodically
+        setInterval(createParticle, 3000);
+
+        // Add parallax effect on scroll
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const parallax = document.querySelector('.particles');
+            const speed = scrolled * 0.5;
+            parallax.style.transform = `translateY(${speed}px)`;
+        });
+
+        // Healthcare Provider Booking System
+        const healthcareProviders = [
+            {
+                id: 1,
+                name: "Dr. Sarah Johnson",
+                specialty: "Family Medicine",
+                rating: 4.8,
+                reviews: 127,
+                photo: "https://images.unsplash.com/photo-1559839734-2b71ea197ec2?w=150&h=150&fit=crop&crop=face",
+                distance: "0.5 miles",
+                nextAvailable: "Today at 2:30 PM",
+                availableSlots: ["2:30 PM", "3:00 PM", "4:15 PM"],
+                address: "123 Medical Plaza, San Diego, CA"
+            },
+            {
+                id: 2,
+                name: "Dr. Michael Chen",
+                specialty: "Internal Medicine",
+                rating: 4.9,
+                reviews: 89,
+                photo: "https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?w=150&h=150&fit=crop&crop=face",
+                distance: "1.2 miles",
+                nextAvailable: "Tomorrow at 9:00 AM",
+                availableSlots: ["9:00 AM", "10:30 AM", "2:00 PM"],
+                address: "456 Health Center, San Diego, CA"
+            },
+            {
+                id: 3,
+                name: "Dr. Emily Rodriguez",
+                specialty: "Primary Care",
+                rating: 4.7,
+                reviews: 156,
+                photo: "https://images.unsplash.com/photo-1594824846093-28583adab2e6?w=150&h=150&fit=crop&crop=face",
+                distance: "0.8 miles",
+                nextAvailable: "Today at 4:00 PM",
+                availableSlots: ["4:00 PM", "4:30 PM", "5:00 PM"],
+                address: "789 Wellness Blvd, San Diego, CA"
+            }
+        ];
+
+        // Healthcare search functionality
+        document.getElementById('healthcareSearchForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            searchHealthcareProviders();
+        });
+
+        function searchHealthcareProviders() {
+            const providersList = document.getElementById('healthcareProvidersList');
+            const loadingSpinner = document.getElementById('healthcareLoadingSpinner');
+            
+            // Show loading
+            loadingSpinner.style.display = 'flex';
+            providersList.innerHTML = '';
+            providersList.appendChild(loadingSpinner);
+            
+            // Simulate search delay
+            setTimeout(() => {
+                loadingSpinner.style.display = 'none';
+                renderHealthcareProviders(healthcareProviders);
+            }, 1500);
+        }
+
+        function renderHealthcareProviders(providers) {
+            const providersList = document.getElementById('healthcareProvidersList');
+            
+            const providersHTML = `
+                <div class="providers-grid">
+                    ${providers.map(provider => `
+                        <div class="provider-card">
+                            <div class="provider-header">
+                                <img src="${provider.photo}" alt="${provider.name}" class="provider-photo">
+                                <div class="provider-info">
+                                    <h4>${provider.name}</h4>
+                                    <div class="provider-specialty">${provider.specialty}</div>
+                                    <div class="provider-rating">
+                                        <div class="stars">
+                                            ${generateHealthcareStars(provider.rating)}
+                                        </div>
+                                        <span>${provider.rating} (${provider.reviews} reviews)</span>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="provider-details">
+                                <div class="detail-item">
+                                    📍 <span>${provider.distance} away</span>
+                                </div>
+                                <div class="detail-item">
+                                    ✅ <span>Accepts your insurance</span>
+                                </div>
+                                <div class="detail-item">
+                                    🎥 <span>Video visits available</span>
+                                </div>
+                            </div>
+                            
+                            <div class="provider-actions">
+                                <div class="next-available">
+                                    🕒 Next: ${provider.nextAvailable}
+                                </div>
+                                <button class="btn-book" onclick="openHealthcareBookingModal(${provider.id})">
+                                    Book Appointment
+                                </button>
+                            </div>
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+            
+            providersList.innerHTML = providersHTML;
+        }
+
+        function generateHealthcareStars(rating) {
+            const fullStars = Math.floor(rating);
+            const hasHalfStar = rating % 1 !== 0;
+            let starsHTML = '';
+
+            for (let i = 0; i < fullStars; i++) {
+                starsHTML += '⭐';
+            }
+
+            if (hasHalfStar) {
+                starsHTML += '⭐';
+            }
+
+            return starsHTML;
+        }
+
+        function openHealthcareBookingModal(providerId) {
+            const provider = healthcareProviders.find(p => p.id === providerId);
+            const modal = document.getElementById('healthcareBookingModal');
+            const modalBody = document.getElementById('healthcareModalBody');
+            
+            modalBody.innerHTML = `
+                <div style="text-align: center; margin-bottom: 1.5rem;">
+                    <img src="${provider.photo}" alt="${provider.name}" style="width: 80px; height: 80px; border-radius: 50%; margin-bottom: 1rem;">
+                    <h4 style="color: #000; margin-bottom: 0.5rem;">${provider.name}</h4>
+                    <p style="color: #000;">${provider.specialty}</p>
+                    <p style="color: #000; font-size: 0.875rem;">${provider.address}</p>
+                </div>
+                
+                <div style="margin-bottom: 1.5rem;">
+                    <h5 style="margin-bottom: 1rem; color: #000;">Reason for Visit</h5>
+                    <select style="width: 100%; padding: 0.75rem; border: 2px solid rgba(83, 196, 255, 0.3); border-radius: 10px; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; color: #000;">
+                        <option>General Consultation</option>
+                        <option>Illness/Symptoms</option>
+                        <option>Follow-up Visit</option>
+                        <option>Routine Checkup</option>
+                        <option>Preventive Care</option>
+                    </select>
+                </div>
+                
+                <div style="margin-bottom: 1.5rem;">
+                    <h5 style="margin-bottom: 1rem; color: #000;">Visit Type</h5>
+                    <div style="display: flex; gap: 1rem;">
+                        <label style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer; color: #000;">
+                            <input type="radio" name="visitType" value="in-person" checked>
+                            <span>In-Person Visit</span>
+                        </label>
+                        <label style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer; color: #000;">
+                            <input type="radio" name="visitType" value="video">
+                            <span>Video Visit</span>
+                        </label>
+                    </div>
+                </div>
+                
+                <div style="margin-bottom: 1.5rem;">
+                    <h5 style="margin-bottom: 1rem; color: #000;">Select Date & Time</h5>
+                    <div style="margin-bottom: 1rem;">
+                        <input type="date" style="width: 100%; padding: 0.75rem; border: 2px solid rgba(83, 196, 255, 0.3); border-radius: 10px; color: #000;" 
+                               value="${new Date().toISOString().split('T')[0]}">
+                    </div>
+                    <div class="time-slots">
+                        ${provider.availableSlots.map(slot => `
+                            <div class="time-slot" onclick="selectHealthcareTimeSlot(this)">${slot}</div>
+                        `).join('')}
+                    </div>
+                </div>
+                
+                <div style="display: flex; gap: 1rem; justify-content: flex-end;">
+                    <button type="button" class="btn btn-outline" onclick="closeHealthcareModal()">Cancel</button>
+                    <button type="button" class="btn btn-primary" onclick="confirmHealthcareBooking(${providerId})">Confirm Booking</button>
+                </div>
+            `;
+            
+            modal.classList.add('show');
+        }
+
+        function selectHealthcareTimeSlot(element) {
+            // Remove selected class from all time slots
+            document.querySelectorAll('.time-slot').forEach(slot => {
+                slot.classList.remove('selected');
+            });
+            
+            // Add selected class to clicked slot
+            element.classList.add('selected');
+        }
+
+        function closeHealthcareModal() {
+            document.getElementById('healthcareBookingModal').classList.remove('show');
+        }
+
+        function confirmHealthcareBooking(providerId) {
+            const selectedTimeSlot = document.querySelector('.time-slot.selected');
+            
+            if (!selectedTimeSlot) {
+                alert('Please select a time slot');
+                return;
+            }
+            
+            // Close modal
+            closeHealthcareModal();
+            
+            // Show success message
+            const successMessage = document.getElementById('healthcareSuccessMessage');
+            successMessage.classList.add('show');
+            
+            // Hide success message after 5 seconds
+            setTimeout(() => {
+                successMessage.classList.remove('show');
+            }, 5000);
+            
+            // Scroll to success message
+            successMessage.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+
+        // Close modal when clicking outside
+        document.getElementById('healthcareBookingModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeHealthcareModal();
+            }
+        });
+
+        // Load providers on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            // Auto-load some providers after a delay
+            setTimeout(() => {
+                renderHealthcareProviders(healthcareProviders);
+            }, 2000);
+        });
+    </script>
+</body>
+</html>
